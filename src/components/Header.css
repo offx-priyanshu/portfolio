@@ -24,7 +24,7 @@
   align-items: center;
   gap: clamp(8px, 1.2vw, 18px);
   font: 600 clamp(13px, 1.1vw, 18px) var(--mono);
-  z-index: 35;
+  z-index: 48;
 }
 
 .interior .dock {
