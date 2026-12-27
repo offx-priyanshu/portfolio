@@ -32,8 +32,8 @@ function sampleImageToParticles(img, width, height) {
 
       // Particle distribution filter
       if (a > 0.15 && brightness > 0.02 && Math.random() < 0.32 + brightness * 0.55) {
-        const pX = (x - halfW + (Math.random() - 0.5)) * spread;
-        const pY = -(y - halfH + (Math.random() - 0.5)) * spread;
+        const pX = (x - halfW + (Math.random() - 0.5) * 0.6) * spread;
+        const pY = -(y - halfH + (Math.random() - 0.5) * 0.6) * spread;
         const pZ = (Math.random() - 0.5) * 0.08;
 
         const size = (0.44 + Math.sqrt(brightness) * 1.45) * (0.8 + Math.random() * 0.5) * (280 / height);
@@ -194,7 +194,7 @@ export default function ParticlePortrait({
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
-      const sampleH = window.innerWidth < 768 || tier === "SAVER" ? 165 : tier === "MED" ? 215 : 280;
+      const sampleH = window.innerWidth < 768 || tier === "SAVER" ? 220 : tier === "MED" ? 240 : 290;
       const sampleW = Math.round((sampleH * img.width) / img.height);
       const data = sampleImageToParticles(img, Math.min(sampleW, 400), sampleH);
 
